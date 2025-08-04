@@ -102,7 +102,7 @@ class TigrizioImageProcessor {
         } catch (error) {
             console.error(`[${sessionId}] Error creando imagen asset:`, error.response?.status || error.message);
             if (error.response) {
-                console.error(`📝 Hedra Error:`, error.response.data);
+                console.error(`Hedra Error:`, error.response.data);
             }
             throw new Error(`Error creando imagen asset: ${error.message}`);
         }

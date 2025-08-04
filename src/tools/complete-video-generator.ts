@@ -84,9 +84,9 @@ export async function completeVideoGeneratorTool(args: CompleteVideoArgs): Promi
 
     // Ejecutar en background sin esperar
     console.error('🎬 INICIANDO CREACIÓN DE VIDEO COMPLETO');
-console.error(`🆔 Session: ${sessionId}`);
-console.error(`📊 Audio size: ${Math.round(audioBuffer.length / 1024)} KB`);
-console.error(`🎭 Presentador: ${imageName}`);
+console.error(`Session: ${sessionId}`);
+console.error(`Audio size: ${Math.round(audioBuffer.length / 1024)} KB`);
+console.error(`Presentador: ${imageName}`);
 
 // EJECUTAR EL PROCESO Y CAPTURAR RESULTADO
 const resultado = await videoGenerator.generarVideoCompleto(
@@ -97,10 +97,10 @@ const resultado = await videoGenerator.generarVideoCompleto(
 );
 
 if (resultado.success) {
-  console.error(`✅ VIDEO COMPLETADO EXITOSAMENTE!`);
-  console.error(`📁 Archivo: ${resultado.nombreArchivo || 'archivo_generado'}`);
-  console.error(`📍 Ubicación: ${resultado.archivo || 'ubicación_no_disponible'}`);
-  console.error(`📏 Tamaño: ${resultado.tamaño || 'no_disponible'}`);
+  console.error(`VIDEO COMPLETADO EXITOSAMENTE!`);
+  console.error(`Archivo: ${resultado.nombreArchivo || 'archivo_generado'}`);
+  console.error(`Ubicación: ${resultado.archivo || 'ubicación_no_disponible'}`);
+  console.error(`Tamaño: ${resultado.tamaño || 'no_disponible'}`);
   
   return {
     content: [

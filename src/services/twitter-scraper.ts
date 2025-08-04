@@ -193,7 +193,7 @@ class TwitterScraper {
                 return [];
             }
 
-            console.log(`✅ ${data.tweets.length} tweets encontrados en últimas ${hours}h`);
+            console.log(`${data.tweets.length} tweets encontrados en últimas ${hours}h`);
             
             // Filtrar tweets por fecha para asegurar que están dentro del rango
             const filteredTweets = data.tweets.filter(tweet => {

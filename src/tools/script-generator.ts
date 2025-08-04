@@ -13,8 +13,8 @@ export async function generateScriptTool(args: GenerateScriptArgs): Promise<Call
   const { tweets, topic = 'fútbol', style = 'epic', word_count = 75 } = args;
   
   try {
-    console.error(`🎭 Generando script épico sobre: ${topic}`);
-    console.error(`📊 Tweets base: ${tweets.length}`);
+    console.error(`Generando script épico sobre: ${topic}`);
+    console.error(`Tweets base: ${tweets.length}`);
     
     // Validar que tenemos tweets
     if (!tweets || tweets.length === 0) {
@@ -22,7 +22,7 @@ export async function generateScriptTool(args: GenerateScriptArgs): Promise<Call
         content: [
           {
             type: 'text',
-            text: `🚫 Lo siento, no tenemos noticias de ${topic} en este momento. Mantente atento.`
+            text: `Lo siento, no tenemos noticias de ${topic} en este momento. Mantente atento.`
           }
         ]
       };
@@ -86,7 +86,7 @@ TEMA SOLICITADO: ${topic}
 Genera el script de Foxbrizio Romano:`;
 
     // Llamar a OpenAI
-    console.error('🤖 Llamando a OpenAI GPT-4...');
+    console.error('Llamando a OpenAI GPT-4...');
     
     const response = await openai.chat.completions.create({
       model: 'gpt-4',
@@ -113,7 +113,7 @@ Genera el script de Foxbrizio Romano:`;
     // Contar palabras
     const wordCount = script.split(/\s+/).length;
     
-    console.error(`✅ Script generado: ${wordCount} palabras`);
+    console.error(`Script generado: ${wordCount} palabras`);
     
     return {
       content: [
@@ -138,13 +138,13 @@ Genera el script de Foxbrizio Romano:`;
     };
     
   } catch (error) {
-    console.error('❌ Error generando script:', error);
+    console.error('Error generando script:', error);
     
     return {
       content: [
         {
           type: 'text',
-          text: `❌ Error generando script de Foxbrizio: ${error instanceof Error ? error.message : 'Error desconocido'}
+          text: `Error generando script de Foxbrizio: ${error instanceof Error ? error.message : 'Error desconocido'}
 
 🔧 Posibles soluciones:
 - Verifica la configuración de OpenAI API

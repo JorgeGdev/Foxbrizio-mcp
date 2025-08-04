@@ -23,8 +23,8 @@ export async function searchTweetsTool(args: SearchTweetsArgs): Promise<CallTool
   const { keyword, limit = 10, vip_only = false } = args;
   
   try {
-    console.error(`🔍 Buscando tweets sobre: "${keyword}"`);
-    console.error(`📊 Límite: ${limit}, Solo VIP: ${vip_only}`);
+    console.error(`Buscando tweets sobre: "${keyword}"`);
+    console.error(`Límite: ${limit}, Solo VIP: ${vip_only}`);
     
     // Conectar a Supabase (misma configuración que tu proyecto original)
     const supabase = createClient(
@@ -96,7 +96,7 @@ ${formattedTweets.map((tweet, index) =>
 
 ✅ Tweets listos para generar script épico con IA.`;
     
-    console.error(`✅ Encontrados ${formattedTweets.length} tweets`);
+    console.error(`Encontrados ${formattedTweets.length} tweets`);
     
     return {
       content: [
@@ -108,13 +108,13 @@ ${formattedTweets.map((tweet, index) =>
     };
     
   } catch (error) {
-    console.error('❌ Error buscando tweets:', error);
+    console.error('Error buscando tweets:', error);
     
     return {
       content: [
         {
           type: 'text',
-          text: `❌ Error buscando tweets: ${error instanceof Error ? error.message : 'Error desconocido'}
+          text: `Error buscando tweets: ${error instanceof Error ? error.message : 'Error desconocido'}
 
 🔧 Posibles soluciones:
 - Verifica las credenciales de Supabase en .env

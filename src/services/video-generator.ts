@@ -29,7 +29,7 @@ class TigrizioVideoGenerator {
     this.audioProcessor = new TigrizioAudioProcessor();
     this.imageProcessor = new TigrizioImageProcessor();
 
-    console.log("🎬 Tigrizio Video Generator (Robusto) iniciado");
+    console.log("Tigrizio Video Generator (Robusto) iniciado");
   }
 
   // ===============================
@@ -363,7 +363,7 @@ SINCRONIZACIÓN CRÍTICA: El inicio debe ser fluido, sin cortes bruscos. La boca
       const nombreVideo = `tigrizio_video_${timestamp}.mp4`;
 
       // Guardar video - USAR TU LÓGICA QUE FUNCIONA
-      const videoDir = path.join(__dirname, "../assets/videos");
+      const videoDir = path.join(__dirname, '../../assets/videos');
       await fs.mkdir(videoDir, { recursive: true });
 
       const videoPath = path.join(videoDir, nombreVideo);
@@ -591,7 +591,7 @@ SINCRONIZACIÓN CRÍTICA: El inicio debe ser fluido, sin cortes bruscos. La boca
   // ===============================
   async testConnection() {
     try {
-      console.log("🔬 Probando conexión con Hedra...");
+      console.log("Probando conexión con Hedra...");
 
       // Usar endpoint correcto de Hedra
       const response = await axios.get(
@@ -646,15 +646,15 @@ SINCRONIZACIÓN CRÍTICA: El inicio debe ser fluido, sin cortes bruscos. La boca
   async cleanupTempFiles(sessionId) {
     try {
       // Limpiar archivos temporales si existen
-      const tempDir = path.join(__dirname, '../temp', sessionId);
+      const tempDir = path.join(__dirname, '../../assets/temp');
       try {
         await fs.rmdir(tempDir, { recursive: true });
-        console.log(`🧹 Archivos temporales limpiados: ${tempDir}`);
+        console.log(`Archivos temporales limpiados: ${tempDir}`);
       } catch (error) {
         // Si no existe, no hacer nada
       }
     } catch (error) {
-      console.error(`⚠️ Error limpiando archivos temporales: ${error.message}`);
+      console.error(`Error limpiando archivos temporales: ${error.message}`);
     }
   }
 
@@ -680,7 +680,7 @@ SINCRONIZACIÓN CRÍTICA: El inicio debe ser fluido, sin cortes bruscos. La boca
   // Método para verificar espacio en disco
   async checkDiskSpace() {
     try {
-      const videoDir = path.join(__dirname, "../assets/videos");
+      const videoDir = path.join(__dirname, '../../assets/videos');
       const stats = await fs.stat(videoDir);
       return {
         available: true,
@@ -743,7 +743,7 @@ SINCRONIZACIÓN CRÍTICA: El inicio debe ser fluido, sin cortes bruscos. La boca
         }
         
         const delay = baseDelay * Math.pow(2, attempt - 1);
-        console.log(`🔄 Reintento ${attempt}/${maxRetries} en ${delay}ms...`);
+        console.log(`Reintento ${attempt}/${maxRetries} en ${delay}ms...`);
         await new Promise(resolve => setTimeout(resolve, delay));
       }
     }

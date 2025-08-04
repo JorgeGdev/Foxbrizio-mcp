@@ -13,11 +13,17 @@ import { presenterSelectorTool } from './tools/presenter-selector.js';
 import { completeVideoGeneratorTool } from './tools/complete-video-generator.js';
 import { twitterScraperTool } from './tools/twitter-scraper-tool.js';
 
+// NUEVAS HERRAMIENTAS PARA VIDEO SIN TIMEOUT
+import { startVideoGenerationTool } from './tools/start-video-generation.js';
+import { checkVideoStatusTool } from './tools/check-video-status.js';
+import { downloadCompletedVideoTool } from './tools/download-completed-video.js';
+import { generateFoxbrizioCaptionTool } from './tools/generate-caption.js';
+
 class FoxbrizrioMCPServer {
     private server: Server;
 
     constructor() {
-        console.error('🦊 Inicializando servidor Foxbrizrio MCP...');
+        console.error('Inicializando servidor Foxbrizrio MCP...');
 
         this.server = new Server(
             {
@@ -38,7 +44,7 @@ class FoxbrizrioMCPServer {
     private setupToolHandlers() {
         // Listar herramientas disponibles
         this.server.setRequestHandler(ListToolsRequestSchema, async () => {
-            console.error('📋 Cliente pidió lista de herramientas');
+            console.error('Cliente pidio lista de herramientas');
 
             return {
                 tools: [
@@ -115,7 +121,6 @@ class FoxbrizrioMCPServer {
                             required: ['tweets']
                         }
                     },
-
                     {
                         name: 'generate_foxbrizio_audio',
                         description: 'Genera audio de Foxbrizio Romano usando ElevenLabs con el script proporcionado',
@@ -153,7 +158,6 @@ class FoxbrizrioMCPServer {
                             required: ['script']
                         }
                     },
-
                     {
                         name: 'select_foxbrizio_presenter',
                         description: 'Selecciona y valida un presentador Foxbrizio (1-9) para generar videos',
@@ -176,9 +180,10 @@ class FoxbrizrioMCPServer {
                         }
                     },
 
+                    // HERRAMIENTAS ORIGINALES (mantener para compatibilidad)
                     {
                         name: 'generate_complete_foxbrizio_video',
-                        description: 'Genera un video completo de Foxbrizio Romano: audio + imagen + video + caption',
+                        description: 'LEGACY: Genera video completo (puede tener timeout). Usa start_video_generation en su lugar',
                         inputSchema: {
                             type: 'object',
                             properties: {
@@ -194,7 +199,7 @@ class FoxbrizrioMCPServer {
                                 },
                                 audio_path: {
                                     type: 'string',
-                                    description: 'Ruta del audio generado (opcional si se integra con audio generator)'
+                                    description: 'Ruta del audio generado (opcional)'
                                 },
                                 generate_caption: {
                                     type: 'boolean',
@@ -203,6 +208,91 @@ class FoxbrizrioMCPServer {
                                 }
                             },
                             required: ['script', 'presenter_number']
+                        }
+                    },
+
+                    // NUEVAS HERRAMIENTAS SIN TIMEOUT
+                    {
+                        name: 'start_video_generation',
+                        description: 'NUEVO: Inicia generacion de video en Hedra (sin timeout). Paso 1 de 3',
+                        inputSchema: {
+                            type: 'object',
+                            properties: {
+                                script: {
+                                    type: 'string',
+                                    description: 'Script de Foxbrizio Romano para el video'
+                                },
+                                presenter_number: {
+                                    type: 'number',
+                                    description: 'Número del presentador Foxbrizio (1-9)',
+                                    minimum: 1,
+                                    maximum: 9
+                                },
+                                audio_path: {
+                                    type: 'string',
+                                    description: 'Ruta del audio (opcional, se genera automaticamente si no se proporciona)'
+                                }
+                            },
+                            required: ['script', 'presenter_number']
+                        }
+                    },
+                    {
+                        name: 'check_video_status',
+                        description: 'NUEVO: Verifica el progreso de generacion de video. Paso 2 de 3',
+                        inputSchema: {
+                            type: 'object',
+                            properties: {
+                                generation_id: {
+                                    type: 'string',
+                                    description: 'ID de generacion obtenido de start_video_generation'
+                                }
+                            },
+                            required: ['generation_id']
+                        }
+                    },
+                    {
+                        name: 'download_completed_video',
+                        description: 'NUEVO: Descarga video completado y genera caption. Paso 3 de 3',
+                        inputSchema: {
+                            type: 'object',
+                            properties: {
+                                generation_id: {
+                                    type: 'string',
+                                    description: 'ID de generacion del video completado'
+                                }
+                            },
+                            required: ['generation_id']
+                        }
+                    },
+
+                    {
+                        name: 'generate_foxbrizio_caption',
+                        description: 'Genera caption viral para redes sociales optimizado para engagement máximo',
+                        inputSchema: {
+                            type: 'object',
+                            properties: {
+                                script: {
+                                    type: 'string',
+                                    description: 'Script del video de Foxbrizio Romano para generar el caption'
+                                },
+                                video_name: {
+                                    type: 'string',
+                                    description: 'Nombre del archivo de video (opcional, para nombrar el caption)'
+                                },
+                                style: {
+                                    type: 'string',
+                                    enum: ['viral', 'professional', 'casual'],
+                                    description: 'Estilo del caption',
+                                    default: 'viral'
+                                },
+                                platform: {
+                                    type: 'string',
+                                    enum: ['instagram', 'tiktok', 'youtube', 'all'],
+                                    description: 'Plataforma objetivo para optimizar el caption',
+                                    default: 'all'
+                                }
+                            },
+                            required: ['script']
                         }
                     },
 
@@ -248,8 +338,8 @@ class FoxbrizrioMCPServer {
         this.server.setRequestHandler(CallToolRequestSchema, async (request) => {
             const { name, arguments: args } = request.params;
 
-            console.error(`🔧 Ejecutando herramienta: ${name}`);
-            console.error(`📝 Argumentos:`, args);
+            console.error(`Ejecutando herramienta: ${name}`);
+            console.error(`Argumentos:`, args);
 
             try {
                 switch (name) {
@@ -268,19 +358,31 @@ class FoxbrizrioMCPServer {
                     case 'select_foxbrizio_presenter':
                         return await presenterSelectorTool(args as any);
 
+                    // HERRAMIENTA ORIGINAL (legacy)
                     case 'generate_complete_foxbrizio_video':
                         return await completeVideoGeneratorTool(args as any);
 
+                    // NUEVAS HERRAMIENTAS SIN TIMEOUT
+                    case 'start_video_generation':
+                        return await startVideoGenerationTool(args as any);
+
+                    case 'check_video_status':
+                        return await checkVideoStatusTool(args as any);
+
+                    case 'download_completed_video':
+                        return await downloadCompletedVideoTool(args as any);
+
+                    case 'generate_foxbrizio_caption':
+                        return await generateFoxbrizioCaptionTool(args as any);
+
                     case 'scrape_fabrizio_tweets':
                         return await twitterScraperTool(args as any);
-
-
 
                     default:
                         throw new Error(`Herramienta ${name} no encontrada`);
                 }
             } catch (error) {
-                console.error('❌ Error:', error);
+                console.error('Error:', error);
                 return {
                     content: [
                         {
@@ -297,20 +399,32 @@ class FoxbrizrioMCPServer {
     private async testTool(args: any) {
         const message = args.message || 'Sin mensaje';
 
-        console.error(`🧪 Ejecutando test con mensaje: ${message}`);
+        console.error(`Ejecutando test con mensaje: ${message}`);
 
         return {
             content: [
                 {
                     type: 'text',
-                    text: `🦊 ¡Foxbrizrio MCP funciona perfectamente!
+                    text: `Foxbrizrio MCP funciona perfectamente!
           
-✅ Servidor: Activo
-✅ Mensaje recibido: "${message}"
-✅ TypeScript: Funcionando
-✅ MCP SDK: Conectado
+Servidor: Activo
+Mensaje recibido: "${message}"
+TypeScript: Funcionando
+MCP SDK: Conectado
 
-🎬 ¡Listo para generar videos deportivos épicos!`
+Herramientas disponibles:
+- Busqueda de tweets (search_fabrizio_tweets)
+- Generacion de scripts (generate_foxbrizio_script)
+- Generacion de audio (generate_foxbrizio_audio)
+- Seleccion de presentadores (select_foxbrizio_presenter)
+- Scraping de Twitter (scrape_fabrizio_tweets)
+
+NUEVAS HERRAMIENTAS SIN TIMEOUT:
+- Iniciar video (start_video_generation)
+- Verificar progreso (check_video_status)
+- Descargar video (download_completed_video)
+
+Listo para generar videos deportivos epicos!`
                 }
             ]
         };
@@ -318,11 +432,11 @@ class FoxbrizrioMCPServer {
 
     private setupErrorHandling() {
         this.server.onerror = (error) => {
-            console.error('💥 Error del servidor MCP:', error);
+            console.error('Error del servidor MCP:', error);
         };
 
         process.on('SIGINT', async () => {
-            console.error('👋 Cerrando servidor Foxbrizrio MCP...');
+            console.error('Cerrando servidor Foxbrizrio MCP...');
             await this.server.close();
             process.exit(0);
         });
@@ -331,14 +445,14 @@ class FoxbrizrioMCPServer {
     async run() {
         const transport = new StdioServerTransport();
         await this.server.connect(transport);
-        console.error('🚀 Servidor Foxbrizrio MCP ejecutándose en stdio');
-        console.error('🎯 Listo para recibir comandos de Claude Desktop');
+        console.error('Servidor Foxbrizrio MCP ejecutandose en stdio');
+        console.error('Listo para recibir comandos de Claude Desktop');
     }
 }
 
 // Inicializar y ejecutar el servidor
 const server = new FoxbrizrioMCPServer();
 server.run().catch((error) => {
-    console.error('💥 Error fatal:', error);
+    console.error('Error fatal:', error);
     process.exit(1);
 });

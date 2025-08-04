@@ -21,9 +21,9 @@ export async function generateAudioTool(args: GenerateAudioArgs): Promise<CallTo
     } = args;
 
     try {
-        console.error(`🔊 Generando audio de Foxbrizio Romano...`);
-        console.error(`📝 Script: "${script.substring(0, 50)}..."`);
-        console.error(`🎤 Voz: ${voice_name} (${voice_id})`);
+        console.error(`Generando audio de Foxbrizio Romano...`);
+        console.error(`Script: "${script.substring(0, 50)}..."`);
+        console.error(`Voz: ${voice_name} (${voice_id})`);
 
         // Validaciones
         if (!script || script.trim().length === 0) {
@@ -74,7 +74,7 @@ export async function generateAudioTool(args: GenerateAudioArgs): Promise<CallTo
             }
         };
 
-        console.error('🚀 Llamando a ElevenLabs API...');
+        console.error('Llamando a ElevenLabs API...');
 
         // Llamar a ElevenLabs
         const response = await axios({
@@ -92,7 +92,7 @@ export async function generateAudioTool(args: GenerateAudioArgs): Promise<CallTo
         // Guardar el archivo de audio
         fs.writeFileSync(audioPath, response.data);
 
-        console.error(`✅ Audio generado: ${audioFileName}`);
+        console.error(`Audio generado: ${audioFileName}`);
 
         // Información del archivo
         const audioStats = fs.statSync(audioPath);
@@ -125,8 +125,8 @@ export async function generateAudioTool(args: GenerateAudioArgs): Promise<CallTo
 - Estilo: 0.5
 - Speaker Boost: Activado
 
-✅ **¡Listo para usar en videos!**
-🎬 **Siguiente paso: Generar video con Hedra AI**
+**¡Listo para usar en videos!**
+**Siguiente paso: Generar video con Hedra AI**
 
 💡 **Tip**: El audio está optimizado para el estilo italiano apasionado de Foxbrizio Romano.`
                 }
@@ -134,7 +134,7 @@ export async function generateAudioTool(args: GenerateAudioArgs): Promise<CallTo
         };
 
     } catch (error) {
-        console.error('❌ Error generando audio:', error);
+        console.error('Error generando audio:', error);
 
         // Mensajes de error específicos
         let errorMessage = 'Error desconocido';

@@ -60,7 +60,7 @@ class TigrizioAudioProcessor {
         } catch (error) {
             console.error(`[${sessionId}] Error creando audio asset:`, error.response?.status || error.message);
             if (error.response) {
-                console.error(`📝 Hedra Error:`, error.response.data);
+                console.error(`Hedra Error:`, error.response.data);
             }
             throw new Error(`Error creando audio asset: ${error.message}`);
         }
