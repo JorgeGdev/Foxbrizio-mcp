@@ -1,0 +1,41 @@
+{
+  "name": "foxbrizrio-mcp",
+  "version": "1.0.0",
+  "description": "Sistema MCP para generar videos deportivos con IA - Foxbrizrio Romano",
+  "main": "dist/server.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/server.ts",
+    "start": "node dist/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "mcp",
+    "ai",
+    "football",
+    "video-generation",
+    "fabrizio-romano",
+    "claude",
+    "hedra",
+    "elevenlabs"
+  ],
+  "author": "Tu Nombre",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "@supabase/supabase-js": "^2.52.0",
+    "axios": "^1.10.0",
+    "dotenv": "^17.2.0",
+    "openai": "^5.10.2",
+    "form-data": "^4.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "tsx": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
